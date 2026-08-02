@@ -1,0 +1,6 @@
+# Core Framework & API
+Django>=4.2,<5.0
+djangorestframework>=3.14.0
+
+# CORS Support (Para conexión con frontend React)
+django-cors-headers>=4.0.0
