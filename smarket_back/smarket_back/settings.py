@@ -38,8 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    #apps
+    #apps aqui ponemos las nuevas apps!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     'mercadona',
+    'users'
 ]
 
 MIDDLEWARE = [
