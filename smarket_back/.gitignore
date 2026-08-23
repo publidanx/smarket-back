@@ -1,5 +1,12 @@
+# Ignorar configuraciones locales de VS Code
+.vscode/
+
+# Ignorar las credenciales personales de la base de datos
+smarket_back/credentials.json
+
+# Ignorar entorno virtual y archivos generados por Python
+venv/
+*.pyc
 __pycache__/
 *.py[cod]
 *$py.class
-# Django stuff:
-credentials.json

@@ -38,7 +38,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    #apps aqui ponemos las nuevas apps!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    'rest_framework',      # Activa Django REST Framework
+    'corsheaders',      # Permite solicitudes de otros dominios (CORS)
+
+    # Aplicaciones personalizadas
     'mercadona',
     'users'
 ]
@@ -75,9 +78,18 @@ WSGI_APPLICATION = 'smarket_back.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
+
 json_credentials_path = BASE_DIR / 'smarket_back' / 'credentials.json'
-with open(json_credentials_path) as f:
-    credentials = json.load(f)
+
+try:
+    with open(json_credentials_path, 'r', encoding='utf-8') as f:
+        credentials = json.load(f)
+except FileNotFoundError:
+    raise FileNotFoundError(
+        f"Credentials file not found at '{json_credentials_path}'. "
+        "Please ensure it exists and contains the necessary database credentials."
+    ) from None
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
