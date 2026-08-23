@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
-
+import json
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -75,11 +75,17 @@ WSGI_APPLICATION = 'smarket_back.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
-
+json_credentials_path = BASE_DIR / 'smarket_back' / 'credentials.json'
+with open(json_credentials_path) as f:
+    credentials = json.load(f)
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': credentials['db_name'],
+        'USER': credentials['db_user'],
+        'PASSWORD': credentials['db_password'],
+        'HOST': credentials['db_host'],
+        'PORT': credentials['db_port'],
     }
 }
 
